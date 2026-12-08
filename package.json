@@ -1,0 +1,14 @@
+{
+  "name": "note-draft-automation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "node scripts/login.mjs",
+    "draft": "node scripts/draft.mjs",
+    "test": "node --test scripts/article.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.51.0",
+    "marked": "^15.0.0"
+  }
+}
