@@ -1,0 +1,22 @@
+name: Draft automation checks
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'package.json'
+      - '.github/workflows/draft-check.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: node --check scripts/draft.mjs && node --check scripts/login.mjs
+      - run: npm test
